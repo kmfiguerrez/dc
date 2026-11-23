@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::{logger::tracing, prelude::*};
 
 // Generate unique IDs
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -196,6 +196,28 @@ pub fn AccordionTrigger(children: Element) -> Element {
             class: "accordion-trigger",
             r#type: "button",
             onclick: toggle,
+            onkeydown: move |event| {
+                let key = event.key();
+
+                match key {
+                    Key::ArrowDown => {
+                        tracing::debug!("{key}");
+                    }
+                    Key::ArrowUp => {
+                        tracing::debug!("{key}");
+
+                    }
+                    Key::Home => {
+                        tracing::debug!("{key}");
+
+                    }
+                    Key::End => {
+                        tracing::debug!("{key}");
+
+                    }
+                    _ => {}
+                }
+            },
             {children}
         }
     }
